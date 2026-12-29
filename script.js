@@ -1,210 +1,221 @@
+// Get saved data from Local Storage
 
-const donors = [
-    {
-        name: "ডোনার ১",
-        blood: "B+",
-        district: "ঢাকা",
-        upazila: "মিরপুর ১০",
-        available: true
-    },
-    {
-        name: "ডোনার ২",
-        blood: "B+",
-        district: "ঢাকা",
-        upazila: "মিরপুর ২",
-        available: true
-    },
-    {
-        name: "ডোনার ৩",
-        blood: "B+",
-        district: "ঢাকা",
-        upazila: "মিরপুর ১",
-        available: false
-    },
-    {
-        name: "ডোনার ৪",
-        blood: "A+",
-        district: "ঢাকা",
-        upazila: "সাভার",
-        available: true
-    },
-    {
-        name: "ডোনার ৫",
-        blood: "O+",
-        district: "কুমিল্লা",
-        upazila: "সদর",
-        available: true
-    },
-    {
-        name: "ডোনার ৬",
-        blood: "AB+",
-        district: "ঢাকা",
-        upazila: "মিরপুর",
-        available: true
-    }
-];
+let donors = JSON.parse(
+    localStorage.getItem("donors") || "[]"
+);
 
-// Donor Search
+let requests = JSON.parse(
+    localStorage.getItem("requests") || "[]"
+);
 
-document.getElementById("searchForm")
-.addEventListener("submit", function(e) {
 
-    e.preventDefault();
+// Save donor data
 
-    const selected = document.querySelector(
-        'input[name="blood"]:checked'
+function saveDonors() {
+    localStorage.setItem(
+        "donors",
+        JSON.stringify(donors)
     );
-
-    if (!selected) {
-        alert("রক্তের গ্রুপ নির্বাচন করুন");
-        return;
-    }
-
-    const blood = selected.value;
-    const district = document.getElementById("district")
-        .value.trim().toLowerCase();
-
-    const upazila = document.getElementById("upazila")
-        .value.trim().toLowerCase();
-
-    const result = donors.filter(d => {
-
-        return d.blood === blood &&
-            (district === "" ||
-             d.district.toLowerCase().includes(district)) &&
-            (upazila === "" ||
-             d.upazila.toLowerCase().includes(upazila));
-    });
-
-    showResults(result, blood);
-
-});
-
-
-// Show Search Results
-
-function showResults(result, blood) {
-
-    const list = document.getElementById("donorList");
-
-    document.getElementById("resultTitle").textContent =
-        blood + " ডোনার";
-
-    document.getElementById("resultSubtitle").textContent =
-        "মোট " + result.length + " জন ডোনার পাওয়া গেছে";
-
-    list.innerHTML = "";
-
-    if (result.length === 0) {
-        list.innerHTML =
-            '<p class="empty-message">কোনো ডোনার পাওয়া যায়নি।</p>';
-        return;
-    }
-
-    result.forEach(d => {
-
-        const card = document.createElement("div");
-        card.className = "donor-card";
-
-        const status = d.available
-            ? "এখনই রক্ত দিতে পারবেন"
-            : "এখন দিতে পারবেন না";
-
-        const statusClass = d.available
-            ? "available"
-            : "unavailable";
-
-        card.innerHTML = `
-            <span class="blood-badge">${d.blood}</span>
-            <h3>${d.name}</h3>
-            <p>${d.upazila}</p>
-            <p class="status ${statusClass}">${status}</p>
-            ${d.available
-                ? '<button class="red-btn" type="button">কল করুন</button>'
-                : ''}
-        `;
-
-        list.appendChild(card);
-    });
 }
 
 
-// Emergency Request Button
+// Save emergency requests
 
-document.getElementById("showAllBtn")
-.addEventListener("click", function() {
+function saveRequests() {
+    localStorage.setItem(
+        "requests",
+        JSON.stringify(requests)
+    );
+}
 
-    document.getElementById("request")
-        .scrollIntoView({ behavior: "smooth" });
+
+// DONOR REGISTRATION
+
+document.getElementById("donorForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("donorName").value.trim();
+    let blood = document.getElementById("donorBlood").value;
+    let phone = document.getElementById("donorPhone").value.trim();
+    let district = document.getElementById("donorDistrict").value.trim();
+    let area = document.getElementById("donorArea").value.trim();
+
+    // Check duplicate phone number
+
+    let exists = donors.some(function(donor) {
+        return donor.phone === phone;
+    });
+
+    if (exists) {
+        document.getElementById("donorMessage").innerText =
+            "এই নম্বর দিয়ে আগে Registration করা হয়েছে!";
+        return;
+    }
+
+    // Create donor object
+
+    let donor = {
+        name: name,
+        blood: blood,
+        phone: phone,
+        district: district,
+        area: area
+    };
+
+    // Add donor
+
+    donors.push(donor);
+
+    saveDonors();
+
+    document.getElementById("donorMessage").innerText =
+        "Registration Successful!";
+
+    document.getElementById("donorForm").reset();
 
 });
 
 
-// Donor Registration Button
+// SEARCH DONOR
 
-document.getElementById("allDonorsBtn")
-.addEventListener("click", function() {
+document.getElementById("searchForm")
+.addEventListener("submit", function(event) {
 
-    alert("Donor Registration Feature পরবর্তী ধাপে তৈরি করব।");
+    event.preventDefault();
 
-});
+    let blood = document.getElementById("searchBlood").value;
 
+    let district = document.getElementById("searchDistrict")
+        .value.trim().toLowerCase();
 
-// Reset Results
+    let results = donors.filter(function(donor) {
 
-document.getElementById("resetBtn")
-.addEventListener("click", function() {
+        let bloodMatch =
+            blood === "" || donor.blood === blood;
 
-    document.getElementById("searchForm").reset();
+        let districtMatch =
+            district === "" ||
+            donor.district.toLowerCase().includes(district);
 
-    document.getElementById("resultTitle").textContent =
-        "B+ ডোনার";
+        return bloodMatch && districtMatch;
 
-    document.getElementById("resultSubtitle").textContent =
-        "সকল ডোনার: নির্বাচিত এলাকা";
+    });
 
-    document.getElementById("donorList").innerHTML = `
-        <p class="empty-message">
-            নতুন করে ডোনার খুঁজুন।
-        </p>
-    `;
+    showDonors(results);
 
 });
 
 
-// Emergency Request Form
+// DISPLAY DONORS
+
+function showDonors(results) {
+
+    let output = document.getElementById("donorResults");
+
+    output.innerHTML = "";
+
+    if (results.length === 0) {
+
+        output.innerText =
+            "কোনো ডোনার পাওয়া যায়নি!";
+
+        return;
+    }
+
+    results.forEach(function(donor) {
+
+        let card = document.createElement("div");
+
+        card.className = "donor-card";
+
+        let name = document.createElement("h3");
+        name.textContent = donor.name;
+
+        let blood = document.createElement("p");
+        blood.textContent = "Blood Group: " + donor.blood;
+
+        let district = document.createElement("p");
+        district.textContent = "District: " + donor.district;
+
+        let area = document.createElement("p");
+        area.textContent = "Area: " + donor.area;
+
+        let phone = document.createElement("p");
+        phone.textContent = "Phone: " + donor.phone;
+
+        card.append(
+            name,
+            blood,
+            district,
+            area,
+            phone
+        );
+
+        output.appendChild(card);
+
+    });
+
+}
+
+
+// EMERGENCY BLOOD REQUEST
 
 document.getElementById("requestForm")
-.addEventListener("submit", function(e) {
+.addEventListener("submit", function(event) {
 
-    e.preventDefault();
+    event.preventDefault();
 
-    const blood = document.getElementById("requestBlood").value;
-    const patient = document.getElementById("patientName").value.trim();
-    const hospital = document.getElementById("hospital").value.trim();
-    const time = document.getElementById("neededTime").value;
-    const contact = document.getElementById("contact").value.trim();
+    let patient = document.getElementById("patientName").value.trim();
 
-    if (!/^[0-9+ -]{10,16}$/.test(contact)) {
-        alert("সঠিক ফোন নম্বর দিন।");
-        return;
-    }
+    let blood = document.getElementById("requestBlood").value;
 
-    if (new Date(time) <= new Date()) {
-        alert("ভবিষ্যতের সময় নির্বাচন করুন।");
-        return;
-    }
+    let units = document.getElementById("units").value;
 
-    document.getElementById("requestMessage").textContent =
-        "ডেমো অনুরোধ গ্রহণ করা হয়েছে। Backend যুক্ত না হওয়া পর্যন্ত এটি Database-এ সংরক্ষিত হবে না।";
+    let hospital = document.getElementById("hospital").value.trim();
 
-    alert(
-        "Emergency Request\n" +
-        "Patient: " + patient + "\n" +
-        "Blood: " + blood + "\n" +
-        "Hospital: " + hospital
-    );
+    let district = document.getElementById("requestDistrict").value.trim();
 
-    this.reset();
+    let phone = document.getElementById("contactPhone").value.trim();
+
+
+    // Create request object
+
+    let request = {
+
+        patient: patient,
+
+        blood: blood,
+
+        units: units,
+
+        hospital: hospital,
+
+        district: district,
+
+        phone: phone,
+
+        date: new Date().toLocaleString()
+
+    };
+
+
+    // Save request
+
+    requests.push(request);
+
+    saveRequests();
+
+
+    document.getElementById("requestMessage").innerText =
+        "আপনার জরুরি রক্তের অনুরোধ সফলভাবে জমা হয়েছে!";
+
+    document.getElementById("requestForm").reset();
 
 });
+
+
+// Show all donors when page loads
+
+showDonors(donors);

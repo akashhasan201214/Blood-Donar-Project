@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -9,161 +8,173 @@
 </head>
 <body>
 
-<div class="page">
+<header>
+    <h2>🩸 Blood Donor Finder</h2>
 
-    <!-- HOME AND SEARCH -->
-    <div class="panel">
-        <div class="panel-heading">হোম ও সার্চ</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#find">রক্ত খুঁজুন</a>
+        <a href="#request">জরুরি অনুরোধ</a>
+        <a href="#register">ডোনার হোন</a>
+    </nav>
+</header>
 
-        <section class="card">
+<!-- HOME PAGE -->
+<section id="home" class="hero">
 
-            <h2>রক্তদাতা খুঁজুন</h2>
-            <p class="subtitle">আপনার প্রয়োজনীয় রক্তদাতা, এক জায়গায়</p>
+    <h1>রক্ত দিন, জীবন বাঁচান</h1>
 
-            <form id="searchForm">
+    <p>
+        আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি জীবন।
+        রক্তদাতা খুঁজুন এবং মানবতার পাশে দাঁড়ান।
+    </p>
 
-                <label>রক্তের গ্রুপ</label>
+    <div class="buttons">
+        <a href="#find" class="btn">রক্তদাতা খুঁজুন</a>
 
-                <div class="blood-groups">
-                    <label><input type="radio" name="blood" value="A+"><span>A+</span></label>
-                    <label><input type="radio" name="blood" value="A-"><span>A-</span></label>
-                    <label><input type="radio" name="blood" value="B+"><span>B+</span></label>
-                    <label><input type="radio" name="blood" value="B-"><span>B-</span></label>
-                    <label><input type="radio" name="blood" value="AB+"><span>AB+</span></label>
-                    <label><input type="radio" name="blood" value="AB-"><span>AB-</span></label>
-                    <label><input type="radio" name="blood" value="O+"><span>O+</span></label>
-                    <label><input type="radio" name="blood" value="O-"><span>O-</span></label>
-                </div>
+        <a href="#request" class="btn">জরুরি অনুরোধ</a>
 
-                <label for="district">জেলা</label>
-                <input type="text" id="district" placeholder="যেমন: ঢাকা">
-
-                <label for="upazila">উপজেলা</label>
-                <input type="text" id="upazila" placeholder="যেমন: মিরপুর">
-
-                <button class="red-btn" type="submit">
-                    ডোনার খুঁজুন
-                </button>
-
-            </form>
-
-            <button class="outline-btn" id="showAllBtn">
-                জরুরি রক্ত চাই
-            </button>
-
-            <button class="outline-btn" id="allDonorsBtn">
-                ডোনার হিসেবে যোগ দিন
-            </button>
-
-        </section>
+        <a href="#register" class="btn">ডোনার হিসেবে যুক্ত হন</a>
     </div>
 
+</section>
 
-    <!-- SEARCH RESULTS -->
-    <div class="panel">
-        <div class="panel-heading">সার্চ ফলাফল</div>
+<!-- FIND DONOR -->
+<section id="find">
 
-        <section class="card">
+    <h1>রক্তদাতা খুঁজুন</h1>
 
-            <h2 id="resultTitle">B+ ডোনার</h2>
-            <p class="subtitle" id="resultSubtitle">
-                সকল ডোনার: নির্বাচিত এলাকা
-            </p>
+    <div class="container">
 
-            <div id="donorList">
+        <form id="searchForm">
 
-                <div class="donor-card">
-                    <span class="blood-badge">B+</span>
-                    <h3>ডোনার ১</h3>
-                    <p>মিরপুর ১০</p>
-                    <p class="status available">এখনই রক্ত দিতে পারবেন</p>
-                    <button class="red-btn" type="button"
-                        onclick="alert('এটি Demo Donor Profile')">
-                        কল করুন
-                    </button>
-                </div>
+            <label>রক্তের গ্রুপ</label>
 
-                <div class="donor-card">
-                    <span class="blood-badge">B+</span>
-                    <h3>ডোনার ২</h3>
-                    <p>মিরপুর ২</p>
-                    <p class="status available">এখনই রক্ত দিতে পারবেন</p>
-                    <button class="red-btn" type="button"
-                        onclick="alert('এটি Demo Donor Profile')">
-                        কল করুন
-                    </button>
-                </div>
+            <select id="searchBlood">
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
 
-                <div class="donor-card">
-                    <span class="blood-badge">B+</span>
-                    <h3>ডোনার ৩</h3>
-                    <p>মিরপুর ১</p>
-                    <p class="status unavailable">এখন দিতে পারবেন না</p>
-                </div>
+            <label>জেলা</label>
 
-            </div>
+            <input type="text" id="searchDistrict"
+                   placeholder="জেলার নাম লিখুন">
 
-            <button class="outline-btn" id="resetBtn">
-                ফিরে যান
-            </button>
+            <button type="submit">Search Donor</button>
 
-        </section>
+        </form>
+
+        <h3>সার্চ ফলাফল</h3>
+
+        <div id="donorResults"></div>
+
     </div>
 
+</section>
 
-    <!-- EMERGENCY REQUEST -->
-    <div class="panel">
-        <div class="panel-heading">জরুরি অনুরোধ</div>
+<!-- EMERGENCY REQUEST -->
+<section id="request">
 
-        <section class="card">
+    <h1>জরুরি রক্তের অনুরোধ</h1>
 
-            <h2>জরুরি অনুরোধ</h2>
-            <p class="subtitle">
-                দ্রুত নির্ভরযোগ্য ডোনারের খোঁজ পেতে
-            </p>
+    <div class="container">
 
-            <form id="requestForm">
+        <form id="requestForm">
 
-                <label for="requestBlood">রক্তের গ্রুপ</label>
-                <select id="requestBlood" required>
-                    <option value="">সিলেক্ট করুন</option>
-                    <option>A+</option>
-                    <option>A-</option>
-                    <option>B+</option>
-                    <option>B-</option>
-                    <option>AB+</option>
-                    <option>AB-</option>
-                    <option>O+</option>
-                    <option>O-</option>
-                </select>
+            <label>রোগীর নাম</label>
+            <input type="text" id="patientName" required>
 
-                <label for="hospital">হাসপাতাল</label>
-                <input type="text" id="hospital"
-                       placeholder="হাসপাতালের নাম" required>
+            <label>রক্তের গ্রুপ</label>
 
-                <label for="patientName">রোগীর নাম</label>
-                <input type="text" id="patientName"
-                       placeholder="রোগীর নাম" required>
+            <select id="requestBlood" required>
+                <option value="">Select</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
 
-                <label for="neededTime">কখন লাগবে</label>
-                <input type="datetime-local" id="neededTime" required>
+            <label>কত ব্যাগ রক্ত প্রয়োজন?</label>
+            <input type="number" id="units" min="1" required>
 
-                <label for="contact">যোগাযোগের নম্বর</label>
-                <input type="tel" id="contact"
-                       placeholder="ফোন নম্বর" required>
+            <label>হাসপাতালের নাম</label>
+            <input type="text" id="hospital" required>
 
-                <button class="red-btn" type="submit">
-                    অনুরোধ পাঠান
-                </button>
+            <label>জেলা</label>
+            <input type="text" id="requestDistrict" required>
 
-            </form>
+            <label>যোগাযোগের মোবাইল নম্বর</label>
+            <input type="tel" id="contactPhone" required>
 
-            <p id="requestMessage"></p>
+            <button type="submit">অনুরোধ জমা দিন</button>
 
-        </section>
+        </form>
+
+        <p id="requestMessage"></p>
+
     </div>
 
-</div>
+</section>
+
+<!-- DONOR REGISTRATION -->
+<section id="register">
+
+    <h1>ডোনার হিসেবে যুক্ত হন</h1>
+
+    <div class="container">
+
+        <form id="donorForm">
+
+            <label>আপনার নাম</label>
+            <input type="text" id="donorName" required>
+
+            <label>রক্তের গ্রুপ</label>
+
+            <select id="donorBlood" required>
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <label>মোবাইল নম্বর</label>
+            <input type="tel" id="donorPhone" required>
+
+            <label>জেলা</label>
+            <input type="text" id="donorDistrict" required>
+
+            <label>এলাকা</label>
+            <input type="text" id="donorArea" required>
+
+            <button type="submit">Register Donor</button>
+
+        </form>
+
+        <p id="donorMessage"></p>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Blood Donor Finder | Save Life, Donate Blood</p>
+</footer>
 
 <script src="script.js"></script>
 
